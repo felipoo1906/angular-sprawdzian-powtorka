@@ -1,0 +1,11 @@
+<main class="d-flex flex-column gap-3">
+  <app-menu [activeView]="activeView()" (viewSelected)="activeView.set($event)" (tajnyToggled)="pokazTajny.set($event)" />
+
+  @switch (activeView()) {
+  @case ('zamowienie') { <app-zamowienie /> }
+  @case ('dostawa') { <app-dostawa /> }
+  @case ('kontakt') { <app-kontakt /> }
+  }
+
+  @if (pokazTajny()) { <app-tajny /> }
+</main>

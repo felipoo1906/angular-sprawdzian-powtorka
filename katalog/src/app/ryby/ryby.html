@@ -1,0 +1,21 @@
+<h3 class="text-center">Zamówienie ryb</h3>
+
+<label class="form-label" for="idRyby">Wybór ryby (ID)</label>
+<input class="form-control" id="idRyby" type="number" [(ngModel)]="idRyby">
+
+<ol>
+  @for (ryba of ryby; track ryba.id) {
+    <li>{{ ryba.nazwa }} - {{ formatuj(ryba.cena) }} zł</li>
+  }
+</ol>
+
+<label class="form-label" for="ilosc">Ilość ryb: {{ ilosc }}</label>
+<input class="form-range" id="ilosc" type="range" min="1" max="20" [(ngModel)]="ilosc">
+
+<div class="form-check">
+  <input class="form-check-input" id="promocja" type="checkbox" [(ngModel)]="promocja">
+  <label class="form-check-label" for="promocja">Promocja (10%)</label>
+</div>
+
+<button class="btn btn-primary mt-3" type="button" (click)="oblicz()">Oblicz</button>
+<p class="mt-2">Cena zamówienia: {{ formatuj(cena) }} zł</p>

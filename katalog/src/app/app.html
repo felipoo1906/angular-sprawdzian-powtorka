@@ -1,0 +1,13 @@
+<main class="container py-4">
+  <div class="row">
+    <app-kategorie class="col-3" [activeView]="activeView()" (viewSelected)="activeView.set($event)" />
+
+    <section class="col-9">
+      @switch (activeView()) {
+      @case ('ryby') { <app-ryby /> }
+      @case ('grzyby') { <app-grzyby /> }
+      @case ('auta') { <app-auta /> }
+      }
+    </section>
+  </div>
+</main>

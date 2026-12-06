@@ -1,0 +1,34 @@
+<article class="p-3">
+  <h2 class="text-center">Zamówienie</h2>
+
+  <label class="form-label" for="imie">Imię:</label>
+  <input class="form-control" id="imie" type="text" [(ngModel)]="imie">
+
+  <label class="form-label" for="kwotaJednostkowa">Kwota za sztukę [zł]:</label>
+  <input class="form-control" id="kwotaJednostkowa" type="number" [(ngModel)]="kwotaJednostkowa">
+
+  <label class="form-label" for="ilosc">Ilość: {{ ilosc }}</label>
+  <input class="form-range" id="ilosc" type="range" min="1" max="10" [(ngModel)]="ilosc">
+
+  <div>
+    @for (platnosc of platnosci; track platnosc) {
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="platnosc" [id]="platnosc"
+          [value]="platnosc" [(ngModel)]="wybranaPlatnosc">
+        <label class="form-check-label" [for]="platnosc">{{ platnosc }}</label>
+      </div>
+    }
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input" id="staryKlient" type="checkbox" [(ngModel)]="staryKlient">
+    <label class="form-check-label" for="staryKlient">Stały klient – promocja 15%</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" id="regulamin" type="checkbox" [(ngModel)]="regulamin">
+    <label class="form-check-label" for="regulamin">Zaakceptowano regulamin</label>
+  </div>
+
+  <button class="btn btn-primary mt-3" type="button" [disabled]="!regulamin" (click)="oplac()">Opłać</button>
+  <p class="mt-2"><strong>Kwota do zapłaty: {{ kwota }} zł</strong></p>
+</article>

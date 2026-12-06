@@ -1,0 +1,15 @@
+<article class="p-3">
+  <h1>Sklep internetowy</h1>
+
+  <label class="form-label" for="widok">Wybierz widok:</label>
+  <select class="form-select" id="widok" [ngModel]="activeView()" (ngModelChange)="viewSelected.emit($event)">
+    @for (view of views; track view.id) {
+      <option [value]="view.id">{{ view.label }}</option>
+    }
+  </select>
+
+  <div class="form-check mt-3">
+    <input class="form-check-input" id="tajny" type="checkbox" #tajny (change)="tajnyToggled.emit(tajny.checked)">
+    <label class="form-check-label" for="tajny">tajny-komponent</label>
+  </div>
+</article>

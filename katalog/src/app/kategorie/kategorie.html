@@ -1,0 +1,11 @@
+<h3>Kategorie</h3>
+
+@for (view of views; track view.id) {
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="kategoria" [id]="view.id"
+      [checked]="activeView() === view.id" (change)="viewSelected.emit(view.id)">
+    <label class="form-check-label" [for]="view.id">{{ view.label }}</label>
+  </div>
+}
+
+<img class="img-fluid mt-3" [src]="obrazy[activeView()]">
